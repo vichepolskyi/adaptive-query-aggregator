@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    command: ["postgres", "-c", "max_connections=500", "-c", "password_encryption=md5"]
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: thesis_db
+      POSTGRES_HOST_AUTH_METHOD: md5
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    deploy:
+      resources:
+        limits:
+          cpus: '6.0'
+          memory: 8G
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    environment:
+      DATABASE_URL: "postgres://user:password@postgres:5432/thesis_db"
+      MAX_CLIENT_CONN: 1000
+      DEFAULT_POOL_SIZE: 20
+      POOL_MODE: transaction
+      AUTH_TYPE: md5
+    ports:
+      - "6432:5432"
+    depends_on:
+      - postgres

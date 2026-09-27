@@ -1,0 +1,36 @@
+{
+  "name": "adaptive-query-aggregator",
+  "version": "0.0.1",
+  "description": "High-performance adaptive query multiplexing middleware for PostgreSQL",
+  "main": "dist/server.js",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "build": "tsc",
+    "db:reset": "tsx scripts/reset-db.js",
+    "test:single": "tsx benchmarks/run-suite.js",
+    "test:all": "tsx benchmarks/run-all.js minimal",
+    "test:all:full": "tsx benchmarks/run-all.js full"
+  },
+  "keywords": [
+    "nodejs",
+    "fastify",
+    "postgresql",
+    "highload",
+    "connection-pooling",
+    "batching",
+    "middleware"
+  ],
+  "author": "Yurii Vichepolskyi",
+  "license": "MIT",
+  "dependencies": {
+    "dataloader": "^2.2.3",
+    "fastify": "^5.12.5",
+    "pg": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.1",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2"
+  }
+}
