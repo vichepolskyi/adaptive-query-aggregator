@@ -9,7 +9,8 @@
     "db:reset": "tsx scripts/reset-db.js",
     "test:single": "tsx benchmarks/run-suite.js",
     "test:all": "tsx benchmarks/run-all.js minimal",
-    "test:all:full": "tsx benchmarks/run-all.js full"
+    "test:all:full": "tsx benchmarks/run-all.js full",
+    "test:unit": "tsx --test tests/*.test.ts"
   },
   "keywords": [
     "nodejs",
@@ -28,7 +29,7 @@
     "pg": "^8.23.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.1",
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.13",
     "typescript": "^7.0.2"
